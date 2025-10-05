@@ -1,0 +1,25 @@
+
+led.bin: formato do arquivo elf32-avr
+
+
+Desmontagem da seção .text:
+
+00000000 <main>:
+   0:	14 b8       	out	0x04, r1	; 4
+   2:	25 9a       	sbi	0x04, 5	; 4
+   4:	80 e2       	ldi	r24, 0x20	; 32
+   6:	83 b9       	out	0x03, r24	; 3
+   8:	fe cf       	rjmp	.-4      	; 0x6 <__zero_reg__+0x5>
+
+Desmontagem da seção .comment:
+
+00000000 <.comment>:
+   0:	47 43       	sbci	r20, 0x37	; 55
+   2:	43 3a       	cpi	r20, 0xA3	; 163
+   4:	20 28       	or	r2, r0
+   6:	47 4e       	sbci	r20, 0xE7	; 231
+   8:	55 29       	or	r21, r5
+   a:	20 35       	cpi	r18, 0x50	; 80
+   c:	2e 34       	cpi	r18, 0x4E	; 78
+   e:	2e 30       	cpi	r18, 0x0E	; 14
+	...

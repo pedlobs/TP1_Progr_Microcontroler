@@ -1,0 +1,62 @@
+
+led.bin: formato do arquivo elf32-avr
+
+
+Desmontagem da seção .text:
+
+00000000 <main>:
+   0:	cf 93       	push	r28
+   2:	df 93       	push	r29
+   4:	00 d0       	rcall	.+0      	; 0x6 <__zero_reg__+0x5>
+   6:	00 d0       	rcall	.+0      	; 0x8 <__zero_reg__+0x7>
+   8:	cd b7       	in	r28, 0x3d	; 61
+   a:	de b7       	in	r29, 0x3e	; 62
+   c:	9a 83       	std	Y+2, r25	; 0x02
+   e:	89 83       	std	Y+1, r24	; 0x01
+  10:	7c 83       	std	Y+4, r23	; 0x04
+  12:	6b 83       	std	Y+3, r22	; 0x03
+  14:	84 e2       	ldi	r24, 0x24	; 36
+  16:	90 e0       	ldi	r25, 0x00	; 0
+  18:	fc 01       	movw	r30, r24
+  1a:	10 82       	st	Z, r1
+  1c:	84 e2       	ldi	r24, 0x24	; 36
+  1e:	90 e0       	ldi	r25, 0x00	; 0
+  20:	24 e2       	ldi	r18, 0x24	; 36
+  22:	30 e0       	ldi	r19, 0x00	; 0
+  24:	f9 01       	movw	r30, r18
+  26:	20 81       	ld	r18, Z
+  28:	20 62       	ori	r18, 0x20	; 32
+  2a:	fc 01       	movw	r30, r24
+  2c:	20 83       	st	Z, r18
+  2e:	85 e2       	ldi	r24, 0x25	; 37
+  30:	90 e0       	ldi	r25, 0x00	; 0
+  32:	25 e2       	ldi	r18, 0x25	; 37
+  34:	30 e0       	ldi	r19, 0x00	; 0
+  36:	f9 01       	movw	r30, r18
+  38:	20 81       	ld	r18, Z
+  3a:	20 62       	ori	r18, 0x20	; 32
+  3c:	fc 01       	movw	r30, r24
+  3e:	20 83       	st	Z, r18
+  40:	85 e2       	ldi	r24, 0x25	; 37
+  42:	90 e0       	ldi	r25, 0x00	; 0
+  44:	25 e2       	ldi	r18, 0x25	; 37
+  46:	30 e0       	ldi	r19, 0x00	; 0
+  48:	f9 01       	movw	r30, r18
+  4a:	20 81       	ld	r18, Z
+  4c:	2f 7d       	andi	r18, 0xDF	; 223
+  4e:	fc 01       	movw	r30, r24
+  50:	20 83       	st	Z, r18
+  52:	ed cf       	rjmp	.-38     	; 0x2e <__zero_reg__+0x2d>
+
+Desmontagem da seção .comment:
+
+00000000 <.comment>:
+   0:	47 43       	sbci	r20, 0x37	; 55
+   2:	43 3a       	cpi	r20, 0xA3	; 163
+   4:	20 28       	or	r2, r0
+   6:	47 4e       	sbci	r20, 0xE7	; 231
+   8:	55 29       	or	r21, r5
+   a:	20 35       	cpi	r18, 0x50	; 80
+   c:	2e 34       	cpi	r18, 0x4E	; 78
+   e:	2e 30       	cpi	r18, 0x0E	; 14
+	...
